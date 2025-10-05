@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Car Gallery</title>
+<style>
+  
+  body {
+    min-height: 100vh;
+    background: linear-gradient(120deg, #223046 0%, #4189bc 100%);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    color: #ffffff;
+  }
+  header {
+    margin-top: 20px;
+    margin-bottom: 50px;
+    text-align: center;
+  }
+  .glow-box {
+    display: block;
+    margin: 0 auto 30px auto;
+    max-width: 1200px;
+    min-height: 90px; /* Reserve space so layout never jumps! */
+  }
+  .letter-drop {
+    font-family: 'Arial Black', Arial, sans-serif;
+    font-size: 64px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 8px;
+    display: inline-block;
+    text-shadow:
+      0 0 18px #00eaff,
+      0 0 32px #00eaff,
+      2px 4px 0 #000,
+      0 2px 0 #000;
+    margin: 36px 0 20px 0;
+    transition: color 0.2s;
+  }
+  .drop {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(-60px);
+    animation: dropIn 0.6s forwards;
+    animation-play-state: paused;
+    /* Delay per letter, set inline as --i in JS for unlimited letters */
+    animation-delay: calc(var(--i) * 0.09s);
+  }
+  .active .drop {
+    animation-play-state: running;
+  }
+  @keyframes dropIn {
+    60% {
+      opacity: 1;
+      transform: translateY(10px) scaleY(1.2);
+    }
+    80% {
+      opacity: 1;
+      transform: translateY(-6px) scaleY(0.9);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scaleY(1);
+    }
+  }
+  .gallery {
+    background: linear-gradient(90deg, #4b6b97 0%, #3c7baa 100%);
+    border-radius: 24px;
+    box-shadow: 0 8px 42px 0 #15213844;
+    padding: 40px 0 60px 0;
+    width: 96vw;
+    max-width: 98vw;
+    margin: 24px auto 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .card {
+    background: rgba(255,255,255,.12);
+    border-radius: 20px;
+    padding: 18px 16px 24px 16px;
+    width: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 2px 12px #05213a55;
+    transition: 0.25s;
+    margin: 9px 0;
+  }
+  .card:hover {
+    background: rgba(0,240,255,0.15);
+    box-shadow: 0 10px 42px #00eaff66;
+    transform: scale(1.04);
+  }
+  .card img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #00eaff;
+    border: 4px solid #fff;
+    margin-bottom: 14px;
+    background: #111;
+  }
+  .card span {
+    margin-top: 6px;
+    font-size: 1.07rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 3px #3a8dbd, 0 2px 0 #222;
+  }
+  footer {
+    text-align: center;
+    margin-top: 42px;
+    margin-bottom: 15px;
+    color: #9dd4fa;
+    font-size: 1rem;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="glow-box letter-drop" id="main-heading"></div>
+    <div class="glow-box letter-drop" id="sub-heading"></div>
+  </header>
+  <main>
+    <div class="gallery">
+        <a class="card" href="pages/bmw.html">
+          <img src="images/bmw/fbmw.jpeg" alt="BMW" />
+          <span>BMW</span>
+        </a>
+        <a class="card" href="pages/konic.html">
+          <img src="images/konic/fkonic.jpeg" alt="Koenigsegg" />
+          <span>Koenigsegg</span>
+        </a>
+        <a class="card" href="pages/lambo.html">
+          <img src="images/l/lambo.jpeg" alt="Lamborghini" />
+          <span>Lamborghini</span>
+        </a>
+        <a class="card" href="pages/mrecidi.html">
+          <img src="images/mercedes/fmerced.jpeg" alt="Mercedes" />
+          <span>Mercedes</span>
+        </a>
+        <a class="card" href="pages/bugatti.html">
+          <img src="images/bugatti/fbugatti.jpeg" alt="Audi" />
+          <span>Bugatti</span>
+        </a>
+        <a class="card" href="pages/mustang.html">
+          <img src="images/m/fmustang.jpeg" alt="Audi" />
+          <span>Mustang</span>
+        </a>
+      </div>
+      
+  </main>
+  <footer>
+    <p>&copy; 2025 Car Gallery</p>
+    <button onclick="location.href='pages/cars.html'" style="border:none; padding:0; background:none; cursor:pointer;">
+      <img src="images/logo.png" alt="View More Cars"
+        style="
+          width:150px; height:150px; border-radius:50%;
+          box-shadow:0 0 16px #38d9ff;
+          animation: floatMove 3s ease-in-out infinite;
+          display:block; margin:0 auto; background:#222;
+        ">
+    </button>
+    
+    <style>
+      @keyframes floatMove {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-16px); }
+      }
+    </style>
+    <p>↑ click here ↑</p>
+   </footer>
+  <script>
+    const mainTitle = "CAR GALLERY";
+    const subtitle  = " FOR CAR ENTHUSIASTS";
+    
+    function renderDrop(text, targetId) {
+      const target = document.getElementById(targetId);
+      target.innerHTML = '';
+      Array.from(text).forEach((char, i) => {
+        const span = document.createElement('span');
+        span.className = 'drop';
+        span.style.setProperty('--i', i); // Set animation delay
+        span.textContent = char === ' ' ? "\u00A0" : char;
+        target.appendChild(span);
+      });
+    }
+    
+    // Loop letter drop animation indefinitely, with readable pause
+    function loopDropAnim() {
+      const readDelay = 2100; // ms (time for user to read after animation finishes)
+      renderDrop(mainTitle, 'main-heading');
+      renderDrop(subtitle, 'sub-heading');
+      document.getElementById('main-heading').classList.add('active');
+      document.getElementById('sub-heading').classList.add('active');
+      const totalLetters = Math.max(mainTitle.length, subtitle.length);
+      const animTime = 0.09 * totalLetters + 0.8; // seconds (drop animation duration)
+      setTimeout(() => {
+        document.getElementById('main-heading').classList.remove('active');
+        document.getElementById('sub-heading').classList.remove('active');
+        setTimeout(loopDropAnim, readDelay); // extra pause for readability
+      }, animTime * 1000);
+    }
+    window.onload = loopDropAnim;
+  </script>
+</body>
+</html>

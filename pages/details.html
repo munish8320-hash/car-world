@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Car Details</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#1a2a33; color:#fff; padding: 30px; }
+    .car-container { max-width: 650px; margin: 48px auto; text-align: center; }
+    .car-container h1 { font-size: 2.3rem; margin-bottom: 22px; }
+    .car-container img { max-width: 400px; width: 95%; height: 220px; object-fit: cover; border-radius: 10px; box-shadow: 0 0 15px #00f; background: #222; margin: 0 auto 20px auto; display: block; }
+    .desc { margin-top: 10px; font-size: 1.13rem; font-weight: 500; }
+    .brand-info { margin: 32px auto 0 auto; font-size: 1.01rem; color: #7de3ff; line-height: 1.55; background: #112029; border-radius: 7px; padding: 14px 18px; width: fit-content; }
+  </style>
+</head>
+<body>
+  <div class="car-container">
+    <h1 id="carName"></h1>
+    <img id="carImg" src="" alt="">
+    <div class="desc" id="carDescription"></div>
+    <div class="brand-info" id="brandInfo"></div>
+  </div>
+  <script>
+    // Extended sample brand info
+    const brandAbout = {
+      BMW: "BMW (Bayerische Motoren Werke) is a famous German car maker known for sporty handling, innovative tech, and driving pleasure.<br>Founded in 1916, BMW crafts luxury vehicles with precise engineering.<br>The brand is recognized for iconic grilles and top driving dynamics.",
+      Bugatti: "Bugatti produces some of the fastest and most expensive hypercars in the world.<br>Founded in France, legendary models like the Veyron and Chiron set world records.<br>Bugatti cars blend advanced engineering with unmistakable luxury.",
+      Koenigsegg: "Koenigsegg is a Swedish company specializing in hand-built hypercars.<br>Known for innovation and unique designs, they have repeatedly broken speed and performance records.<br>Koenigsegg cars represent the pinnacle of automotive technology.",
+      Lamborghini: "Lamborghini, an Italian brand, creates bold, high-performance supercars.<br>Their cars are famous for audacious designs and roaring V10/V12 engines.<br>Lamborghini is synonymous with luxury, speed, and striking style.",
+      Mustang: "The Ford Mustang symbolizes American muscle—powerful, affordable, and iconic.<br>Debuting in 1964, it's known for its aggressive looks and thrilling V8 engines.<br>Mustang cars are celebrated in car culture worldwide.",
+      Mercedes: "Mercedes-Benz stands for German luxury and engineering excellence.<br>Founded in 1926, Mercedes delivers innovation, comfort, and performance.<br>The brand's vehicles are favorites for their safety, tech features, and classic prestige."
+    };
+
+    const carsData = {
+      bmw1: { name: 'BMW B1', img: '/images/bmw/fbmw.jpeg', desc: 'BMW B1: Futuristic sports hatchback, perfect for city driving.', brand: 'BMW' },
+      bmw2: { name: 'BMW B2', img: '/images/bmw/b1.jpeg', desc: 'BMW B2: Classic sedan with iconic BMW handling.', brand: 'BMW' },
+      bmw3: { name: 'BMW B3', img: '/images/bmw/b3.jpeg', desc: 'BMW B3: High-performance coupe for real enthusiasts.', brand: 'BMW' },
+      bmw4: { name: 'BMW B4', img: '/images/bmw/b4.jpeg', desc: 'BMW B4: Sporty design meets luxury comfort.', brand: 'BMW' },
+      bmw5: { name: 'BMW B5', img: '/images/bmw/bmw.jpg', desc: 'BMW B5: Executive saloon with dynamic drive.', brand: 'BMW' },
+      bmw6: { name: 'BMW B6', img: '/images/bmw/b5.jpeg', desc: 'BMW B6: Premium-level power and technology.', brand: 'BMW' },
+
+      bugatti1: { name: 'Bugatti B1', img: '/images/bugatti/fbugatti.jpeg', desc: 'Bugatti B1: Hypercar with record-breaking speed.', brand: 'Bugatti' },
+      bugatti2: { name: 'Bugatti B2', img: '/images/bugatti/bug1.jpeg', desc: 'Bugatti B2: Unique design and unmatched luxury.', brand: 'Bugatti' },
+      bugatti3: { name: 'Bugatti B3', img: '/images/bugatti/bug2.jpeg', desc: 'Bugatti B3: The ultimate in advanced engine tech.', brand: 'Bugatti' },
+      bugatti4: { name: 'Bugatti B4', img: '/images/bugatti/bug3.jpeg', desc: 'Bugatti B4: High-speed touring luxury.', brand: 'Bugatti' },
+      bugatti5: { name: 'Bugatti B5', img: '/images/bugatti/bug4.jpeg', desc: 'Bugatti B5: Next-level acceleration and style.', brand: 'Bugatti' },
+
+      koenigsegg1: { name: 'Koenigsegg 1', img: '/images/konic/fkonic.jpeg', desc: 'Koenigsegg 1: Swedish design, world-class speed.', brand: 'Koenigsegg' },
+      koenigsegg2: { name: 'Koenigsegg 2', img: '/images/konic/konic1.jpeg', desc: 'Koenigsegg 2: Cutting-edge aerodynamics.', brand: 'Koenigsegg' },
+      koenigsegg3: { name: 'Koenigsegg 3', img: '/images/konic/konic2.jpeg', desc: 'Koenigsegg 3: V8 power with eco options.', brand: 'Koenigsegg' },
+      koenigsegg4: { name: 'Koenigsegg 4', img: '/images/konic/konicsec.jpeg', desc: 'Koenigsegg 4: Race track ready performance.', brand: 'Koenigsegg' },
+
+      lamborghini1: { name: 'Lamborghini B1', img: '/images/l/l1.jpg', desc: 'Lamborghini B1: Italian supercar charm.', brand: 'Lamborghini' },
+      lamborghini2: { name: 'Lamborghini B2', img: '/images/l/l2.jpg', desc: 'Lamborghini B2: Sleek lines and thunderous sound.', brand: 'Lamborghini' },
+      lamborghini3: { name: 'Lamborghini B3', img: '/images/l/l3.jpg', desc: 'Lamborghini B3: Pure adrenaline.', brand: 'Lamborghini' },
+      lamborghini4: { name: 'Lamborghini B4', img: '/images/l/lambo.jpeg', desc: 'Lamborghini B4: Track-tuned luxury.', brand: 'Lamborghini' },
+
+      mustang1: { name: 'Mustang B1', img: '/images/m/fmustang.jpeg', desc: 'Mustang B1: American muscle classic.', brand: 'Mustang' },
+      mustang2: { name: 'Mustang B2', img: '/images/m/m1.jpeg', desc: 'Mustang B2: Iconic fastback.', brand: 'Mustang' },
+      mustang3: { name: 'Mustang B3', img: '/images/m/m2.jpeg', desc: 'Mustang B3: Raw horsepower.', brand: 'Mustang' },
+      mustang4: { name: 'Mustang B4', img: '/images/m/m3.jpeg', desc: 'Mustang B4: Legendary V8.', brand: 'Mustang' },
+      mustang5: { name: 'Mustang B5', img: '/images/m/m4.jpeg', desc: 'Mustang B5: Modern muscle.', brand: 'Mustang' },
+
+      mercedes1: { name: 'Mercedes B1', img: '/images/mercedes/fmerced.jpeg', desc: 'Mercedes B1: Classic star luxury.', brand: 'Mercedes' },
+      mercedes2: { name: 'Mercedes B2', img: '/images/mercedes/mer1.jpeg', desc: 'Mercedes B2: Timeless comfort and style.', brand: 'Mercedes' },
+      mercedes3: { name: 'Mercedes B3', img: '/images/mercedes/mer2.jpeg', desc: 'Mercedes B3: Dynamic elegance.', brand: 'Mercedes' },
+      mercedes4: { name: 'Mercedes B4', img: '/images/mercedes/mer3.jpeg', desc: 'Mercedes B4: Premium engineering.', brand: 'Mercedes' },
+      mercedes5: { name: 'Mercedes B5', img: '/images/mercedes/mer4.jpeg', desc: 'Mercedes B5: The absolute standard in luxury.', brand: 'Mercedes' }
+    };
+
+    function getCarFromUrl() {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get('car');
+    }
+
+    const carId = getCarFromUrl();
+    const car = carsData[carId];
+    if(car) {
+      document.getElementById('carName').innerText = car.name;
+      document.getElementById('carImg').src = car.img;
+      document.getElementById('carImg').alt = car.name;
+      document.getElementById('carDescription').innerText = car.desc;
+      document.getElementById('brandInfo').innerHTML = brandAbout[car.brand] || '';
+    } else {
+      document.body.innerHTML = '<h2 style="text-align:center; margin:50px 0;">Car not found</h2>';
+    }
+  </script>
+</body>
+</html>

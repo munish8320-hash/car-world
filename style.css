@@ -1,0 +1,125 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #1a2a33 0%, #2475bd 100%);
+    color: #fff;
+  }
+  
+  header {
+    padding: 40px 0 30px 0;
+    background: linear-gradient(90deg, #21304d, #376fa0 100%);
+    text-align: center;
+  }
+  
+  footer {
+    padding: 20px 0;
+    text-align: center;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #21304d, #376fa0 100%);
+  }
+  
+  .glow-title {
+    font-size: 3.3rem;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 5px;
+    text-shadow:
+      2px 2px 0 #222,
+      0 0 16px #00fff7,
+      0 0 32px #00f0ff,
+      0 0 48px #00f0ff;
+  }
+  
+  .glow-subtitle {
+    font-size: 2.1rem;
+    color: #00fff7;
+    font-weight: bold;
+    letter-spacing: 6px;
+    margin: 32px 0 12px 0;
+    text-transform: uppercase;
+    text-shadow:
+      3px 3px 0 #223d59,
+      0 0 10px #00f0ff,
+      0 0 24px #00f0ff,
+      0 0 48px #00f0ff;
+  }
+  
+  main {
+    padding: 32px 0;
+  }
+  
+  .gallery {
+    display: flex;
+    justify-content: center;
+    gap: 42px;
+    flex-wrap: wrap;
+    background: linear-gradient(95deg, #4782c5 0%, #274d74 100%);
+    padding: 40px 0;
+    border-radius: 18px;
+    margin: 0 0 56px 0;
+    box-shadow: 0 0 36px #26345f55;
+  }
+  
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    background: rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 50px 30px 30px 30px;
+    min-width: 160px;
+    box-shadow: 10px 20px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s, border 0.3s;
+    border: 2px solid transparent;
+  }
+  
+  .card img {
+    width: 150px;
+    height: 150px;
+    border-radius: 100%;                  /* Circular images */
+    object-fit: cover;                   /* Keep aspect, crop evenly */
+    object-position: center center;      /* Center the image */
+    background: #222;
+    box-shadow: 0 0 16px #1e90ff55;      /* Soft blue glow */
+    border: 3px solid #fff;
+    margin-bottom: 16px;
+    transition: transform 0.3s, box-shadow 0.3s, border 0.3s;
+  }
+  
+  .card span {
+    font-size: 1.14rem;
+    color: #fff;
+    margin-top: 2px;
+    letter-spacing: 1px;
+    font-weight: bold;
+  }
+  
+  .card:hover {
+    transform: translateY(-14px) scale(1.09) rotate(-5deg);
+    box-shadow: 0 10px 40px rgba(30,144,255,0.17);
+    border: 2px solid #000000;
+  }
+  
+  .card:hover img {
+    transform: scale(1.13) rotate(5deg);
+    box-shadow: 0 9px 24px #00fff7a8;
+    border: 3px solid #000000;
+  }
+  
+  @media (max-width: 750px) {
+    .gallery {
+      flex-direction: column;
+      align-items: center;
+    }
+    .card {
+      margin-bottom: 32px;
+    }
+    .glow-title,
+    .glow-subtitle {
+      font-size: 1.3rem;
+    }
+  }
+  

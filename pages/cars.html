@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cars Gallery</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#1a2a33; color:#fff; padding: 20px; }
+    .gallery-row {
+      margin-bottom: 42px;
+    }
+    .gallery-row h2 {
+      text-align: left;
+      margin: 28px 0 5px 12px;
+      color: #4ce2ff;
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+    }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .gallery a {
+      color: white;
+      text-align: center;
+      text-decoration: none;
+      width: 200px;
+      transition: transform 0.2s;
+    }
+    .gallery a:hover {
+      transform: scale(1.07) rotate(-3deg);
+    }
+    .gallery img {
+      width: 160px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 0 10px #00f;
+      display: block;
+      margin: 0 auto;
+      background: #222;
+    }
+    .gallery span {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Cars Gallery</h1>
+
+  <div class="gallery-row">
+    <h2>BMW</h2>
+    <div class="gallery" id="gallery-bmw"></div>
+  </div>
+  <div class="gallery-row">
+    <h2>Bugatti</h2>
+    <div class="gallery" id="gallery-bugatti"></div>
+  </div>
+  <div class="gallery-row">
+    <h2>Koenigsegg</h2>
+    <div class="gallery" id="gallery-koenigsegg"></div>
+  </div>
+  <div class="gallery-row">
+    <h2>Lamborghini</h2>
+    <div class="gallery" id="gallery-lamborghini"></div>
+  </div>
+  <div class="gallery-row">
+    <h2>Mustang</h2>
+    <div class="gallery" id="gallery-mustang"></div>
+  </div>
+  <div class="gallery-row">
+    <h2>Mercedes</h2>
+    <div class="gallery" id="gallery-mercedes"></div>
+  </div>
+
+  <script>
+    const cars = [
+      {brand: 'BMW', id: 'bmw1', name: 'BMW B1', img: '/images/bmw/fbmw.jpeg'},
+      {brand: 'BMW', id: 'bmw2', name: 'BMW B2', img: '/images/bmw/b1.jpeg'},
+      {brand: 'BMW', id: 'bmw3', name: 'BMW B3', img: '/images/bmw/b3.jpeg'},
+      {brand: 'BMW', id: 'bmw4', name: 'BMW B4', img: '/images/bmw/b4.jpeg'},
+      {brand: 'BMW', id: 'bmw5', name: 'BMW B5', img: '/images/bmw/bmw.jpg'},
+      {brand: 'BMW', id: 'bmw6', name: 'BMW B6', img: '/images/bmw/b5.jpeg'},
+
+      {brand: 'Bugatti', id: 'bugatti1', name: 'Bugatti B1', img: '/images/bugatti/fbugatti.jpeg'},
+      {brand: 'Bugatti', id: 'bugatti2', name: 'Bugatti B2', img: '/images/bugatti/bug1.jpeg'},
+      {brand: 'Bugatti', id: 'bugatti3', name: 'Bugatti B3', img: '/images/bugatti/bug2.jpeg'},
+      {brand: 'Bugatti', id: 'bugatti4', name: 'Bugatti B4', img: '/images/bugatti/bug3.jpeg'},
+      {brand: 'Bugatti', id: 'bugatti5', name: 'Bugatti B5', img: '/images/bugatti/bug4.jpeg'},
+
+      {brand: 'Koenigsegg', id: 'koenigsegg1', name: 'Koenigsegg 1', img: '/images/konic/fkonic.jpeg'},
+      {brand: 'Koenigsegg', id: 'koenigsegg2', name: 'Koenigsegg 2', img: '/images/konic/konic1.jpeg'},
+      {brand: 'Koenigsegg', id: 'koenigsegg3', name: 'Koenigsegg 3', img: '/images/konic/konic2.jpeg'},
+      {brand: 'Koenigsegg', id: 'koenigsegg4', name: 'Koenigsegg 4', img: '/images/konic/konicsec.jpeg'},
+
+      {brand: 'Lamborghini', id: 'lamborghini1', name: 'Lamborghini B1', img: '/images/l/l1.jpg'},
+      {brand: 'Lamborghini', id: 'lamborghini2', name: 'Lamborghini B2', img: '/images/l/l2.jpg'},
+      {brand: 'Lamborghini', id: 'lamborghini3', name: 'Lamborghini B3', img: '/images/l/l3.jpg'},
+      {brand: 'Lamborghini', id: 'lamborghini4', name: 'Lamborghini B4', img: '/images/l/lambo.jpeg'},
+
+      {brand: 'Mustang', id: 'mustang1', name: 'Mustang B1', img: '/images/m/fmustang.jpeg'},
+      {brand: 'Mustang', id: 'mustang2', name: 'Mustang B2', img: '/images/m/m1.jpeg'},
+      {brand: 'Mustang', id: 'mustang3', name: 'Mustang B3', img: '/images/m/m2.jpeg'},
+      {brand: 'Mustang', id: 'mustang4', name: 'Mustang B4', img: '/images/m/m3.jpeg'},
+      {brand: 'Mustang', id: 'mustang5', name: 'Mustang B5', img: '/images/m/m4.jpeg'},
+
+      {brand: 'Mercedes', id: 'mercedes1', name: 'Mercedes B1', img: '/images/mercedes/fmerced.jpeg'},
+      {brand: 'Mercedes', id: 'mercedes2', name: 'Mercedes B2', img: '/images/mercedes/mer1.jpeg'},
+      {brand: 'Mercedes', id: 'mercedes3', name: 'Mercedes B3', img: '/images/mercedes/mer2.jpeg'},
+      {brand: 'Mercedes', id: 'mercedes4', name: 'Mercedes B4', img: '/images/mercedes/mer3.jpeg'},
+      {brand: 'Mercedes', id: 'mercedes5', name: 'Mercedes B5', img: '/images/mercedes/mer4.jpeg'}
+    ];
+
+    function renderBrand(brand, containerId) {
+      const container = document.getElementById(containerId);
+      const filteredCars = cars.filter(car => car.brand === brand);
+
+      filteredCars.forEach(({id, name, img}) => {
+        const a = document.createElement('a');
+        a.href = `details.html?car=${encodeURIComponent(id)}`;
+        a.innerHTML = `<img src="${img}" alt="${name}"/><span>${name}</span>`;
+        container.appendChild(a);
+      });
+    }
+
+    renderBrand('BMW', 'gallery-bmw');
+    renderBrand('Bugatti', 'gallery-bugatti');
+    renderBrand('Koenigsegg', 'gallery-koenigsegg');
+    renderBrand('Lamborghini', 'gallery-lamborghini');
+    renderBrand('Mustang', 'gallery-mustang');
+    renderBrand('Mercedes', 'gallery-mercedes');
+  </script>
+</body>
+</html>
